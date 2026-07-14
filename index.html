@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashley — American WebDev Co. LLC</title>
+<title>Ashley — American WebDev Co. | Project Showcase</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -221,6 +221,44 @@
   .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease, transform 0.5s ease;}
   .reveal.in{opacity:1;transform:translateY(0);}
 
+  /* ---------- before/after compare slider ---------- */
+  .compare-wrap{
+    position:relative;width:100%;aspect-ratio:16/10;
+    overflow:hidden;border-radius:8px;border:1px solid var(--hairline);
+    background:var(--panel-2);touch-action:pan-y;
+  }
+  .compare-wrap img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  }
+  .compare-after{z-index:1;}
+  .compare-before{z-index:2;clip-path:inset(0 50% 0 0);}
+  .compare-divider{
+    position:absolute;top:0;bottom:0;left:50%;width:2px;
+    background:var(--signal);z-index:3;pointer-events:none;transform:translateX(-1px);
+  }
+  .compare-handle{
+    position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;
+    background:var(--signal);color:var(--ink);display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:13px;transform:translate(-50%,-50%);
+    z-index:4;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,0.35);
+  }
+  .compare-range{
+    position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
+    cursor:ew-resize;z-index:5;-webkit-appearance:none;appearance:none;background:transparent;
+  }
+  .compare-tag{
+    position:absolute;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:0.05em;text-transform:uppercase;color:var(--paper);
+    background:rgba(18,21,26,0.65);padding:4px 9px;border-radius:5px;z-index:4;pointer-events:none;
+  }
+  .compare-tag.before-tag{left:10px;}
+  .compare-tag.after-tag{right:10px;}
+  .compare-caption{
+    margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted-2);
+    text-align:center;
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width:860px){
     .case-grid, .ai-grid, .tool-grid{grid-template-columns:1fr;}
@@ -260,7 +298,7 @@
       </div>
       <div class="terminal-body" id="termBody">
         <div class="line"><span class="arrow">→</span><span>hardening a multifamily client site — SecurityHeaders grade F → A</span></div>
-        <div class="line"><span class="arrow">→</span><span>migrating tonythecabinetguy.com — GoDaddy shared hosting → AWS EC2</span></div>
+        <div class="line"><span class="arrow">→</span><span>migrating a home business website — GoDaddy shared hosting → AWS EC2</span></div>
         <div class="line"><span class="arrow">→</span><span>shipping AI chatbot — Supabase, Calendly, GitHub</span></div>
         <div class="line"><span class="arrow">→</span><span>clearing Search Console index coverage errors<span class="cursor"></span></span></div>
       </div>
@@ -274,7 +312,7 @@
     <div class="prompt">web-development<div class="prompt-line"></div></div>
     <div class="section-head reveal">
       <h2>Two live engagements, two very different problems</h2>
-      <p>One is a security-and-SEO overhaul on a property still taking production traffic. The other is a full migration off shared hosting onto self-managed infrastructure. Both are still under active service agreements.</p>
+      <p>One is a security-and-SEO overhaul on a property still taking production traffic. The other is a full migration off shared hosting onto self-managed infrastructure.</p>
     </div>
 
     <div class="case-grid">
@@ -282,12 +320,12 @@
         <div class="case-head">
           <div class="kicker">Security &amp; SEO overhaul</div>
           <h3>Multifamily Property Client</h3>
-          <div class="meta">Central Florida luxury apartment community — service agreement May–Dec 2026</div>
+          <div class="meta">Central Florida apartment community</div>
         </div>
 
         <div class="chips">
           <span class="chip">WordPress</span>
-          <span class="chip">Salient theme</span>
+          <span class="chip">Paid theme</span>
           <span class="chip">Wordfence</span>
           <span class="chip">W3 Total Cache</span>
           <span class="chip">Semrush</span>
@@ -313,8 +351,8 @@
       <div class="case reveal">
         <div class="case-head">
           <div class="kicker">Full migration</div>
-          <h3>Tony the Cabinet Guy</h3>
-          <div class="meta">tonythecabinetguy.com — GoDaddy → AWS EC2</div>
+          <h3>Home Service Business</h3>
+          <div class="meta">Home service business — tonythecabinetguy.com — GoDaddy → AWS EC2</div>
         </div>
 
         <div class="chips">
@@ -337,6 +375,17 @@
           <li><b>SSL &amp; DNS:</b> certificate issued via bncert-tool, DNS repointed, database URLs rewritten across 341 replacements.</li>
           <li><b>SEO baseline:</b> Yoast SEO configured, backlink audit run, spam domains identified and routed into disavow.</li>
         </ul>
+
+        <div class="compare-wrap" id="tonyCompare">
+          <img src="post-migration.png" alt="tonythecabinetguy.com homepage after migration" class="compare-after">
+          <img src="before-migration.png" alt="tonythecabinetguy.com homepage before migration" class="compare-before">
+          <div class="compare-divider"></div>
+          <div class="compare-handle">⇔</div>
+          <span class="compare-tag before-tag">Before</span>
+          <span class="compare-tag after-tag">After</span>
+          <input type="range" min="0" max="100" value="50" class="compare-range" aria-label="Drag to compare before and after screenshots of tonythecabinetguy.com">
+        </div>
+        <p class="compare-caption">Drag to compare — GoDaddy shared hosting (before) vs. AWS EC2 rebuild (after)</p>
       </div>
     </div>
   </div>
@@ -373,9 +422,7 @@
           <li>Prompts qualified visitors toward booking and hands off directly into Calendly scheduling.</li>
         </ul>
 
-        <div class="shot">
-          <img src="AWD-chatbot.png" alt="Screenshot: chatbot widget">
-          Screenshot: chatbot widget + conversation view</div>
+        <img src="AWD-chatbot1.png" alt="Screenshot: chatbot widget" class="shot-img" style="width:100%;border-radius:8px;border:1px solid var(--hairline);display:block;">
       </div>
 
       <!-- Chatbot 2 -->
@@ -401,9 +448,7 @@
           <li><b>Source control:</b> full project versioned and maintained in a GitHub repo.</li>
         </ul>
 
-        <div class="shot">
-          <img src="Squarespace-chatbot-flow.png" alt="Screenshot: proposal intake flow">
-          Screenshot: proposal intake flow + document upload</div>
+        <img src="Squarespace-chatbot-flow.png" alt="Screenshot: proposal intake flow" class="shot-img" style="width:100%;border-radius:8px;border:1px solid var(--hairline);display:block;">
       </div>
     </div>
   </div>
@@ -473,6 +518,24 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // before/after compare slider
+  function initCompare(id){
+    const wrap = document.getElementById(id);
+    if(!wrap) return;
+    const range = wrap.querySelector('.compare-range');
+    const before = wrap.querySelector('.compare-before');
+    const divider = wrap.querySelector('.compare-divider');
+    const handle = wrap.querySelector('.compare-handle');
+    function update(v){
+      before.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      divider.style.left = v + '%';
+      handle.style.left = v + '%';
+    }
+    range.addEventListener('input', e => update(e.target.value));
+    update(range.value);
+  }
+  initCompare('tonyCompare');
 </script>
 
 </body>
