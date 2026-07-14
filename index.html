@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashley — American WebDev Co. LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12151A;
+    --panel:#191E26;
+    --panel-2:#1F2530;
+    --paper:#E8EAED;
+    --muted:#8B93A1;
+    --muted-2:#5C6472;
+    --hairline:#2A303C;
+    --signal:#3EB489;
+    --signal-dim:rgba(62,180,137,0.14);
+    --alert:#E8A33D;
+    --alert-dim:rgba(232,163,61,0.14);
+    --radius:10px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  ::selection{background:var(--signal-dim);}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- layout shells ---------- */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  section{padding:96px 0;border-bottom:1px solid var(--hairline);}
+  section:last-of-type{border-bottom:none;}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,21,26,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav-inner{
+    max-width:1120px;margin:0 auto;padding:0 28px;
+    height:64px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--signal);}
+  nav.links{display:flex;gap:28px;align-items:center;}
+  nav.links a{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);
+    text-decoration:none;transition:color 0.15s ease;
+  }
+  nav.links a:hover{color:var(--paper);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:var(--signal) !important;
+    border:1px solid var(--signal);
+    padding:7px 14px;border-radius:6px;
+    text-decoration:none;
+  }
+  .nav-cta:hover{background:var(--signal-dim);}
+  .nav-toggle{display:none;}
+
+  /* ---------- eyebrow / prompt style ---------- */
+  .prompt{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .prompt::before{content:"$";color:var(--signal);font-weight:600;}
+  .prompt-line{flex:1;height:1px;background:var(--hairline);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:120px 0 96px;border-bottom:1px solid var(--hairline);}
+  .hero-head{max-width:760px;}
+  .hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:600;line-height:1.12;}
+  .hero h1 .accent{color:var(--signal);}
+  .hero-sub{
+    margin-top:22px;font-size:17px;color:var(--muted);max-width:600px;
+  }
+  .terminal{
+    margin-top:44px;
+    background:var(--panel);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:7px;
+    padding:10px 14px;border-bottom:1px solid var(--hairline);
+    background:var(--panel-2);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--hairline);}
+  .terminal-bar span.label{
+    margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted-2);
+  }
+  .terminal-body{
+    padding:22px 20px;min-height:104px;
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--muted);
+  }
+  .terminal-body .line{display:flex;gap:10px;margin-bottom:8px;opacity:0;transform:translateY(4px);animation:tline 0.4s ease forwards;}
+  .terminal-body .line:nth-child(1){animation-delay:0.05s;}
+  .terminal-body .line:nth-child(2){animation-delay:0.35s;}
+  .terminal-body .line:nth-child(3){animation-delay:0.65s;}
+  .terminal-body .line:nth-child(4){animation-delay:0.95s;}
+  @keyframes tline{to{opacity:1;transform:translateY(0);}}
+  .terminal-body .arrow{color:var(--signal-dim);}
+  .terminal-body .arrow{color:var(--signal);}
+  .cursor{display:inline-block;width:7px;height:14px;background:var(--signal);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:-2px;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- section headers ---------- */
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(26px,3vw,34px);font-weight:600;}
+  .section-head p{margin-top:14px;color:var(--muted);font-size:15.5px;}
+
+  /* ---------- case study cards ---------- */
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .case{
+    background:var(--panel);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:30px 28px;
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .case-head .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted-2);
+    text-transform:uppercase;letter-spacing:0.06em;
+  }
+  .case-head h3{font-size:21px;margin-top:6px;}
+  .case-head .meta{margin-top:6px;font-size:13.5px;color:var(--muted);}
+  .case-head .meta a{color:var(--signal);text-decoration:none;}
+  .case-head .meta a:hover{text-decoration:underline;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);
+    background:var(--panel-2);border:1px solid var(--hairline);
+    padding:5px 10px;border-radius:5px;
+  }
+
+  .readouts{display:flex;flex-direction:column;gap:9px;}
+  .readout{
+    display:flex;align-items:baseline;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    background:var(--panel-2);border:1px solid var(--hairline);
+    border-radius:6px;padding:9px 12px;
+  }
+  .readout .rdot{width:6px;height:6px;border-radius:50%;background:var(--signal);flex:none;}
+  .readout.alert .rdot{background:var(--alert);}
+  .readout .label{color:var(--muted-2);flex:1;}
+  .readout .value{color:var(--paper);font-weight:500;}
+
+  .notes{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  .notes li{position:relative;padding-left:18px;font-size:14.5px;color:var(--muted);}
+  .notes li::before{content:"›";position:absolute;left:0;color:var(--signal);font-family:'JetBrains Mono',monospace;}
+  .notes li b{color:var(--paper);font-weight:500;}
+
+  /* ---------- AI section ---------- */
+  .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .shot{
+    border:1px dashed var(--hairline);
+    border-radius:8px;
+    padding:36px 16px;
+    text-align:center;
+    color:var(--muted-2);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    background:var(--panel-2);
+  }
+  .stack-map{display:flex;flex-wrap:wrap;gap:8px;}
+  .stack-map .chip{background:var(--ink);}
+
+  /* ---------- google tooling grid ---------- */
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .tool{
+    background:var(--panel);border:1px solid var(--hairline);border-radius:var(--radius);
+    padding:26px 24px;display:flex;flex-direction:column;gap:14px;
+  }
+  .tool .num{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted-2);}
+  .tool h3{font-size:18px;}
+  .tool p{font-size:14px;color:var(--muted);}
+  .tool .readout{margin-top:2px;}
+
+  /* ---------- footer ---------- */
+  footer{padding:80px 0 60px;}
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;
+  }
+  footer h2{font-size:clamp(24px,3vw,32px);max-width:480px;}
+  .footer-contact{display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--muted);}
+  .footer-contact a{color:var(--signal);text-decoration:none;}
+  .footer-contact a:hover{text-decoration:underline;}
+  .footer-bottom{
+    margin-top:60px;padding-top:24px;border-top:1px solid var(--hairline);
+    display:flex;justify-content:space-between;color:var(--muted-2);font-size:12.5px;
+    font-family:'JetBrains Mono',monospace;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease, transform 0.5s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .case-grid, .ai-grid, .tool-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    section{padding:64px 0;}
+    .hero{padding:88px 0 64px;}
+    .footer-inner{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">AMERICAN <span>WEBDEV</span> CO.</div>
+    <nav class="links">
+      <a href="#dev">development</a>
+      <a href="#ai">ai systems</a>
+      <a href="#google">google tooling</a>
+      <a class="nav-cta" href="mailto:ashley@americanwebdev.com">contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head reveal in">
+      <div class="prompt">whoami<div class="prompt-line"></div></div>
+      <h1>Ashley builds and runs the <span class="accent">infrastructure</span> behind small‑business web presence.</h1>
+      <p class="hero-sub">American WebDev Co. LLC — full-stack WordPress development, AI system integration, and technical SEO. Built, migrated, secured, and maintained end to end, not handed off to a template.</p>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span class="label">status.log</span>
+      </div>
+      <div class="terminal-body" id="termBody">
+        <div class="line"><span class="arrow">→</span><span>hardening a multifamily client site — SecurityHeaders grade F → A</span></div>
+        <div class="line"><span class="arrow">→</span><span>migrating tonythecabinetguy.com — GoDaddy shared hosting → AWS EC2</span></div>
+        <div class="line"><span class="arrow">→</span><span>shipping AI chatbot — Supabase, Calendly, GitHub</span></div>
+        <div class="line"><span class="arrow">→</span><span>clearing Search Console index coverage errors<span class="cursor"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WEB DEVELOPMENT ================= -->
+<section id="dev">
+  <div class="wrap">
+    <div class="prompt">web-development<div class="prompt-line"></div></div>
+    <div class="section-head reveal">
+      <h2>Two live engagements, two very different problems</h2>
+      <p>One is a security-and-SEO overhaul on a property still taking production traffic. The other is a full migration off shared hosting onto self-managed infrastructure. Both are still under active service agreements.</p>
+    </div>
+
+    <div class="case-grid">
+      <div class="case reveal">
+        <div class="case-head">
+          <div class="kicker">Security &amp; SEO overhaul</div>
+          <h3>Multifamily Property Client</h3>
+          <div class="meta">Central Florida luxury apartment community — service agreement May–Dec 2026</div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">WordPress</span>
+          <span class="chip">Salient theme</span>
+          <span class="chip">Wordfence</span>
+          <span class="chip">W3 Total Cache</span>
+          <span class="chip">Semrush</span>
+          <span class="chip">Search Console</span>
+        </div>
+
+        <div class="readouts">
+          <div class="readout"><span class="rdot"></span><span class="label">SecurityHeaders grade</span><span class="value">F → A</span></div>
+          <div class="readout alert"><span class="rdot"></span><span class="label">Comment-injection attempt caught</span><span class="value">Manually detected &amp; shut down</span></div>
+          <div class="readout"><span class="rdot"></span><span class="label">Backlink audit</span><span class="value">Toxic domains identified &amp; disavowed</span></div>
+          <div class="readout"><span class="rdot"></span><span class="label">On-page SEO fixes</span><span class="value">Sitewide metadata &amp; heading restructure</span></div>
+        </div>
+
+        <ul class="notes">
+          <li><b>Incident response:</b> before Wordfence was installed, spotted a bot from a single IP posting dozens of WordPress comments containing injected code. Manually reviewed the comment queue, marked them as spam, blocked the source IP, disabled site-wide comments, then installed and configured Wordfence's firewall to prevent recurrence.</li>
+          <li><b>Security hardening:</b> Wordfence with Extended Protection, wp-content permission fix (775→755), admin login obfuscation, SendLayer SMTP, Akismet Pro.</li>
+          <li><b>On-page SEO:</b> unique meta descriptions and focus keyphrases across every indexable page, sitewide H1/H2 restructure (root-caused to two shared template issues rather than fixed page-by-page), unique per-unit heading copy, ApartmentComplex JSON-LD schema.</li>
+          <li><b>Ongoing support:</b> monthly branded progress reports and forward work plans for a named client contact, plus reactive fixes handled same-cycle.</li>
+        </ul>
+      </div>
+
+      <!-- Tony -->
+      <div class="case reveal">
+        <div class="case-head">
+          <div class="kicker">Full migration</div>
+          <h3>Tony the Cabinet Guy</h3>
+          <div class="meta">tonythecabinetguy.com — GoDaddy → AWS EC2</div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">AWS EC2</span>
+          <span class="chip">Elastic IP</span>
+          <span class="chip">bncert-tool / Certbot</span>
+          <span class="chip">Frost theme</span>
+          <span class="chip">Yoast SEO</span>
+          <span class="chip">Semrush</span>
+        </div>
+
+        <div class="readouts">
+          <div class="readout"><span class="rdot"></span><span class="label">Database migration</span><span class="value">341 search-and-replace ops</span></div>
+          <div class="readout"><span class="rdot"></span><span class="label">SSL provisioned</span><span class="value">via bncert-tool</span></div>
+          <div class="readout alert"><span class="rdot"></span><span class="label">Backlink audit</span><span class="value">2 spam domains flagged</span></div>
+        </div>
+
+        <ul class="notes">
+          <li><b>Rebuild:</b> full WordPress rebuild on the Frost theme, off shared GoDaddy hosting onto AWS EC2 with an Elastic IP.</li>
+          <li><b>SSL &amp; DNS:</b> certificate issued via bncert-tool, DNS repointed, database URLs rewritten across 341 replacements.</li>
+          <li><b>SEO baseline:</b> Yoast SEO configured, backlink audit run, spam domains identified and routed into disavow.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI INTEGRATIONS ================= -->
+<section id="ai">
+  <div class="wrap">
+    <div class="prompt">ai-integrations<div class="prompt-line"></div></div>
+    <div class="section-head reveal">
+      <h2>Two chatbots, two different stacks</h2>
+      <p>One is embedded directly on the company site to handle inbound questions and booking. The other is a standalone client-facing tool built for a separate business line, with document intake and application storage layered on top.</p>
+    </div>
+
+    <div class="ai-grid">
+      <!-- Chatbot 1 -->
+      <div class="case reveal">
+        <div class="case-head">
+          <div class="kicker">Embedded assistant</div>
+          <h3>americanwebdev.com Chatbot</h3>
+          <div class="meta">Site-embedded, conversation history retained</div>
+        </div>
+
+        <div class="stack-map chips">
+          <span class="chip">Chat interface</span>
+          <span class="chip">Conversation storage</span>
+          <span class="chip">Calendly API</span>
+          <span class="chip">FAQ knowledge base</span>
+        </div>
+
+        <ul class="notes">
+          <li>Answers common prospect questions from a maintained FAQ set before a human ever gets looped in.</li>
+          <li>Stores full conversation history so follow-up context isn't lost between visits.</li>
+          <li>Prompts qualified visitors toward booking and hands off directly into Calendly scheduling.</li>
+        </ul>
+
+        <div class="shot">
+          <img src="AWD-chatbot.png" alt="Screenshot: chatbot widget">
+          Screenshot: chatbot widget + conversation view</div>
+      </div>
+
+      <!-- Chatbot 2 -->
+      <div class="case reveal">
+        <div class="case-head">
+          <div class="kicker">Standalone product</div>
+          <h3>Business Proposal Chatbot</h3>
+          <div class="meta">Separate client-facing intake &amp; scheduling system</div>
+        </div>
+
+        <div class="stack-map chips">
+          <span class="chip">Vercel</span>
+          <span class="chip">Supabase</span>
+          <span class="chip">Calendly</span>
+          <span class="chip">Squarespace</span>
+          <span class="chip">GitHub</span>
+        </div>
+
+        <ul class="notes">
+          <li><b>Frontend:</b> Squarespace, wired into a chatbot backend deployed on Vercel.</li>
+          <li><b>Data layer:</b> Supabase handles private document uploads, conversation storage, and application storage.</li>
+          <li><b>Scheduling:</b> Calendly integration covering multiple distinct appointment types, not a single generic booking link.</li>
+          <li><b>Source control:</b> full project versioned and maintained in a GitHub repo.</li>
+        </ul>
+
+        <div class="shot">
+          <img src="Squarespace-chatbot-flow.png" alt="Screenshot: proposal intake flow">
+          Screenshot: proposal intake flow + document upload</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOOGLE TOOLING ================= -->
+<section id="google">
+  <div class="wrap">
+    <div class="prompt">google-tooling<div class="prompt-line"></div></div>
+    <div class="section-head reveal">
+      <h2>The unglamorous work that actually moves rankings</h2>
+      <p>Sitemap submission, disavow files, and index coverage aren't exciting, but they're where most sites quietly lose visibility. This is the toolchain used across every client engagement.</p>
+    </div>
+
+    <div class="tool-grid">
+      <div class="tool reveal">
+        <div class="num">01</div>
+        <h3>Sitemap submission</h3>
+        <p>Sitemaps reviewed and submitted through Search Console, including catching URL-encoding issues in slugs before they caused crawl problems.</p>
+        <div class="readout"><span class="rdot"></span><span class="label">Client sitemap</span><span class="value">reviewed pre-submission</span></div>
+      </div>
+
+      <div class="tool reveal">
+        <div class="num">02</div>
+        <h3>Disavow tooling</h3>
+        <p>Toxic backlink profiles audited in Semrush and turned into disavow files submitted through Search Console across three separate client sites.</p>
+        <div class="readout"><span class="rdot"></span><span class="label">Domains disavowed</span><span class="value">Dozens per engagement, multiple clients</span></div>
+      </div>
+
+      <div class="tool reveal">
+        <div class="num">03</div>
+        <h3>Keyword &amp; index analytics</h3>
+        <p>Search Console index coverage used to baseline what's actually indexed; Semrush's Keyword Strategy Builder used for keyword ranking and topic-cluster planning.</p>
+        <div class="readout"><span class="rdot"></span><span class="label">Baseline review</span><span class="value">index coverage, GSC</span></div>
+      </div>
+
+      <div class="tool reveal">
+        <div class="num">04</div>
+        <h3>Indexing issue resolution</h3>
+        <p>Real indexing blockers diagnosed and fixed — from a Wordfence-flagged critical file issue to a Search Console property-type limitation that was silently blocking disavow submission.</p>
+        <div class="readout alert"><span class="rdot"></span><span class="label">Property-type fix</span><span class="value">Domain → URL-prefix</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner reveal">
+      <h2>Looking for someone who can own the technical stack end to end.</h2>
+      <div class="footer-contact">
+        <span>American WebDev Co. LLC</span>
+        <a href="mailto:ashley@americanwebdev.com">ashley@americanwebdev.com</a>
+        <span>(407) 315-1225</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>American WebDev Co. LLC</span>
+      <span>Orlando / Central Florida</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
